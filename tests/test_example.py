@@ -38,3 +38,23 @@ def test_create_store_order():
     assert response_json["quantity"] == 7
     assert response_json["status"] == "approved"
     assert response_json["complete"] is True
+
+def test_create_pet():
+      request_body = {
+          "id": 1,
+          "name": "Buddy",
+          "status": "approved"
+
+      }
+
+      response = requests.post(
+          url=f"{BASE_URL}/pet",
+          json=request_body
+      )
+
+      response_json = response.json()
+
+      assert response.status_code == 200
+      assert response_json["id"] == 1
+      assert response_json["name"] == "Buddy"
+      assert response_json["status"] == "approved"
